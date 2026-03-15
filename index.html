@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>XMasked Giveaways</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+h1{
+margin-top:30px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.box{
+background:#1f1f1f;
+width:250px;
+margin:20px;
+padding:15px;
+border-radius:10px;
+}
+
+.box img{
+width:100%;
+border-radius:10px;
+transition:0.3s;
+}
+
+.box img:hover{
+border:3px solid;
+border-image:linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
+box-shadow:0 0 15px red, 0 0 20px orange, 0 0 25px yellow, 0 0 30px green, 0 0 35px blue;
+}
+
+.progress{
+background:#444;
+height:20px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.bar{
+background:lime;
+height:20px;
+width:0%;
+border-radius:10px;
+}
+
+.subtext{
+margin-top:5px;
+font-size:14px;
+}
+.subscribe-btn{
+margin-top:20px;
+padding:15px 40px;
+font-size:22px;
+font-weight:bold;
+color:white;
+background:red;
+border:none;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 0 10px red,0 0 20px red,0 0 30px red;
+transition:0.3s;
+}
+
+.subscribe-btn:hover{
+transform:scale(1.15);
+box-shadow:0 0 20px red,0 0 40px red,0 0 60px red;
+}
+.xm-title{
+
+.logo{
+position:fixed;
+top:15px;
+left:15px;
+width:80px;
+height:auto;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+<img src="https://yt3.googleusercontent.com/5GjmY6y5UrK-iusY4xflQSz58Wl8MuLjLOeLOPq_PtK7XykF7Tw0mRmDMGBGnjN9cLAUq_gI=s160-c-k-c0x00ffffff-no-rj" class="logo">
+<h1 class="xm-title">XMasked Giveaways</h1>
+
+<a href="https://www.youtube.com/channel/UCGAftXG83UsTmLERX20m0qA" target="_blank">
+<button class="subscribe-btn" onclick="subscribeAnim()">SUBSCRIBE</button>
+</a>
+
+<h3 id="subs">Loading subscribers...</h3>
+
+<div class="container">
+
+<div class="box">
+<img src="swa.PNG" alt="black swan">
+<p>200 Subscribers Giveaway</p>
+<div class="subtext" id="text1"></div>
+<div class="progress"><div id="goal1" class="bar"></div></div>
+</div>
+
+<div class="box">
+<img src="gold.PNG" alt="golden finch">
+<p>500 Subscribers Giveaway</p>
+<div class="subtext" id="text2"></div>
+<div class="progress"><div id="goal2" class="bar"></div></div>
+</div>
+
+<div class="box">
+<img src="gri.PNG" alt="griffin">
+<p>750 Subscribers Giveaway</p>
+<div class="subtext" id="text3"></div>
+<div class="progress"><div id="goal3" class="bar"></div></div>
+</div>
+
+<div class="box">
+<img src="blo.PNG" alt="bloodowl">
+<p>900 Subscribers Giveaway</p>
+<div class="subtext" id="text4"></div>
+<div class="progress"><div id="goal4" class="bar"></div></div>
+</div>
+
+<div class="box">
+<img src="chinc.PNG" alt="corrupted kitsune">
+<p>1025 Subscribers Giveaway</p>
+<div class="subtext" id="text5"></div>
+<div class="progress"><div id="goal5" class="bar"></div></div>
+</div>
+
+</div>
+
+<script>
+
+let goals=[200,350,450,600,1025];
+
+// show instantly
+let subs=136;
+
+updatePage(subs);
+
+// then update from internet
+async function getSubs(){
+
+try{
+
+let response=await fetch("https://mixerno.space/api/youtube-channel-counter/channel/UCGAftXG83UsTmLERX20m0qA");
+
+let data=await response.json();
+
+if(data.count){
+subs=data.count;
+updatePage(subs);
+}
+
+}catch(e){
+console.log("API failed");
+}
+
+}
+
+function updatePage(subs){
+
+document.getElementById("subs").innerText="Subscribers: "+subs;
+
+for(let i=0;i<goals.length;i++){
+
+let percent=(subs/goals[i])*100;
+
+if(percent>100){
+percent=100;
+}
+
+document.getElementById("goal"+(i+1)).style.width=percent+"%";
+
+document.getElementById("text"+(i+1)).innerText="Current: "+subs+" / "+goals[i];
+
+}
+
+}
+
+getSubs();
+
+setInterval(getSubs,5000);
+
+</script>
+
+</body>
+</html>
